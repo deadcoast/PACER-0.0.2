@@ -2,7 +2,7 @@
 
 PACER keeps a project's working knowledge in five small registers and delivers the relevant part of it to a coding agent at the moments it acts: session start, after compaction, before and after every edit, and when it stops. The agent does not onboard, fetch or operate a database. It receives cards.
 
-```
+```pacer
 PACER my-project tier=integrated pace=PAC-041
 PAC PAC-040 A2.P3 ACTIVE integrated | Title: Session handling | Binds: OGM-004 | Exit: sessions survive restart
 PAC PAC-041 A2.P3.05 ACTIVE | Produce: session manager with expiry | In: OVR-012 | Out: src/session.py | Probe: pytest tests/test_session.py -q
@@ -12,7 +12,7 @@ OVR OVR-012 src/auth.py | Purpose: login and token checks | bound-by: OGM-004 | 
 ```
 
 | Card | Register | One row per |
-|---|---|---|
+| --- | --- | --- |
 | PAC | `todo.pacer.csv` | area, phase or pace of work, with its position `A2.P3.05` |
 | OVR | `overlord.pacer.csv` | source asset and its one-line purpose |
 | OGM | `organism.pacer.csv` | requirement, the command that proves it, and the evidence |
@@ -25,7 +25,7 @@ State lives in `.pacer/` inside the governed project and is committed with it. I
 
 Requires [uv](https://docs.astral.sh/uv/), Python 3.11 or newer, git, and Claude Code or Codex.
 
-```
+```ps1
 uv run install.py                  # every host found, plus the `pacer` command
 uv run install.py --host claude    # one host
 uv run install.py --status         # what is installed where
@@ -38,7 +38,7 @@ Codex delivers frames only with hooks enabled (`codex features enable hooks`) an
 
 ## Update
 
-```
+```ps1
 pacer update                       # in a terminal: asks where; in a script: every host
 pacer update --claude              # one host; --codex, or --all for every host on PATH
 pacer update --check               # what is installed, what is on the origin, nothing changed
@@ -49,7 +49,7 @@ When a newer version exists you hear about it once: after a `pacer` command in a
 
 Typed without a host flag in a terminal, it asks:
 
-```
+```ps1
   PACER  update · where?                                MIVIM · spec · vigiles
 
     ───────  Claude Code  3.1.0 installed
@@ -61,7 +61,7 @@ Typed without a host flag in a terminal, it asks:
 
 The chosen rail is lit; the answer collapses to one line. Off a terminal (an agent, a script, a pipe) there is no question and every host is taken, so the same command is safe to automate.
 
-```
+```ps1
   PACER  update · 3.0.0 ▸ 3.1.0                         MIVIM · spec · vigiles
   ━━━━ ━━━━━━ ━━━━━━━━━━━━━━━━━ ━━━━━━━━━━━━ ━━━  ready in 12.8s
 
@@ -76,7 +76,7 @@ The chosen rail is lit; the answer collapses to one line. Off a terminal (an age
 
 ## Use
 
-```
+```ps1
 pacer init ~/work/app --claude     # .pacer/ there, and Claude Code enabled for that project
 pacer init --codex                 # .pacer/ here, Codex installed and its hooks switch checked
 pacer init                         # in a terminal: asks for the path, then the agent
@@ -124,7 +124,7 @@ pacer doctor --fix                 # apply every repair the doctor owns, then re
 A row the doctor can repair (a host whose copy differs, a stale cache copy, the `pacer` command, an interrupted write) names no command: `--fix` does it. A row it cannot repair names the one command that does.
 
 | When | The agent receives |
-|---|---|
+| --- | --- |
 | session start, resume, after compaction | the active area, phase and pace; their decisions; bound requirements with evidence state; what comes next |
 | a prompt names an ID, a path or a `#tag` | those cards |
 | before an edit | the file's card, the requirements that bind it, the decisions on it, who uses it, `OFF-PACE` when it is outside the active pace |
@@ -144,7 +144,7 @@ A project on an older PACER layout is upgraded in place with `pacer migrate` (pr
 ## Gates
 
 | Tier | A stop is blocked when | An edit is denied when |
-|---|---|---|
+| --- | --- | --- |
 | sketch, prototype, playable | never | never |
 | integrated | a bound probe failed | never |
 | release | a bound probe failed or its evidence is stale | never |
@@ -155,7 +155,7 @@ An open latch on the active work is the one question put to the user, once.
 ## Where things are
 
 | Path | What |
-|---|---|
+| --- | --- |
 | `plugins/pacer/` | the product: runtime, hooks, skill, manifests for both hosts |
 | `plugins/pacer/skills/pacer/references/format.md` | the format reference |
 | `install.py` | the installer; `pacer update` runs it again from the latest version |
